@@ -1,0 +1,50 @@
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+}
+
+/* Header */
+header img {
+    border-radius: 50%;
+}
+
+header h2 {
+    margin-bottom: 0;
+}
+
+/* Welcome Section */
+#home {
+    background-color: #f2f6fc;
+}
+
+#home h1 {
+    color: #0d6efd;
+    margin-bottom: 15px;
+}
+
+/* Courses */
+#courses .card {
+    height: 180px;
+    margin-bottom: 15px;
+    border: 1px solid black;
+}
+
+#courses .card-body {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+/* Admission Form */
+#admission form {
+    max-width: 600px;
+    margin: auto;
+    padding: 25px;
+    border: 1px solid gray;
+    border-radius: 10px;
+}
+
+/* Footer */
+footer {
+    margin-top: 20px;
+}
