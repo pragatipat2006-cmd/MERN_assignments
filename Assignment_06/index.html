@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Counter Application</title>
+    <style>
+        body {
+            background-color: #e3f2fd;
+            font-family: Arial, Helvetica, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 0;
+            height: 100vh;
+        }
+
+        .container {
+            background-color: white;
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+            width: 450px;
+            box-shadow: 0 4px 10px gray;
+        }
+
+        #counter {
+            font-size: 70px;
+            font-weight: bold;
+            background-color: #e9ecef;
+            padding: 20px;
+            border-radius: 20px;
+            margin: 20px;
+        }
+
+        button {
+            padding: 20px 18px;
+            font-size: 16px;
+            font-weight: bold;
+            border-radius: 8px;
+            margin: 5px;
+        }
+
+        .decrement {
+            background-color: red;
+        }
+
+        .increment {
+            background-color: green;
+        }
+
+        .reset {
+            background-color: gray;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <h1>&#x1F9EE Counter Application</h1>
+        <div id="counter">0</div>
+        <button class="increment" onclick="increment()"> + Increment</button>
+        <button class="decrement" onclick="decrement()"> - Decrement</button>
+        <button class="reset" onclick="reset()">&#x27F3 Reset </button>
+    </div>
+    <script>
+        let count = 0
+        function increment() {
+            count++
+            displayCounter()
+        }
+        function decrement() {
+            count--
+            displayCounter()
+        }
+        function reset() {
+            count = 0
+            displayCounter()
+        }
+
+        function displayCounter() {
+            let counter = document.getElementById("counter")
+            counter.innerHTML = count
+
+            if (count > 0) {
+                counter.style.color = "green"
+            }
+
+            if (count < 0) {
+                counter.style.color = "red"
+            }
+
+            if (count == 0) {
+                counter.style.color = "black"
+            }
+        }
+    </script>
+</body>
+
+</html>

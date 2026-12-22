@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>To-Do List</title>
+
+    <style>
+        body {
+            background-color: #e3f2fd;
+            font-family: Arial;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .container {
+            background-color: white;
+            padding: 30px;
+            width: 450px;
+            border-radius: 15px;
+            text-align: center;
+        }
+
+        input {
+            padding: 10px;
+        }
+
+        button {
+            padding: 10px;
+            background-color: purple;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+        li {
+            background-color: #e8f5e9;
+            padding: 12px;
+            margin: 10px;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .done {
+            text-decoration: line-through;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>📋 To-Do List</h1>
+
+        <input type="text" id="task" placeholder="Enter a task">
+
+        <button onclick="addTask()">Add Task</button>
+
+        <h3>Total Tasks: <span id="total">0</span></h3>
+
+        <h3>Completed: <span id="completed">0</span></h3>
+
+        <ul id="taskList"></ul>
+
+    </div>
+
+    <script>
+
+        function addTask() {
+
+            let task = document.getElementById("task").value;
+
+            if (task.trim() === "") {
+                alert("Please enter a task");
+                return;
+            }
+
+            let li = document.createElement("li");
+
+            let checkbox = document.createElement("input");
+            checkbox.type = "checkbox";
+
+            let span = document.createElement("span");
+            span.textContent = task;
+
+            checkbox.onclick = function () {
+                span.classList.toggle("done");
+                updateCount();
+            };
+
+            let btn = document.createElement("button");
+            btn.textContent = "Delete";
+
+            btn.onclick = function () {
+                li.remove();
+                updateCount();
+            };
+
+            li.appendChild(checkbox);
+            li.appendChild(span);
+            li.appendChild(btn);
+
+            document.getElementById("taskList").appendChild(li);
+
+            document.getElementById("task").value = "";
+
+            updateCount();
+        }
+
+        function updateCount() {
+
+            let total = document.querySelectorAll("#taskList li").length;
+
+            let completed = document.querySelectorAll(
+                "#taskList input:checked"
+            ).length;
+
+            document.getElementById("total").innerText = total;
+
+            document.getElementById("completed").innerText = completed;
+
+        }
+
+    </script>
+
+</body>
+
+</html>
